@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from html import escape
 from pathlib import Path
 
 import pandas as pd
@@ -168,7 +169,11 @@ def _show_run(run_path: str) -> None:
         with action:
             if st.button("Stop", icon=":material/stop_circle:", width="stretch", disabled=run.stop_requested):
                 run.request_stop()
-                st.toast("Stopping after the current update…")
+                st.toast(
+                    "Stopping after the current test episode…"
+                    if status == "evaluating"
+                    else "Stopping after the current update…"
+                )
 
     if status == "queued":
         st.progress(0.0, text="Starting the training process…")
@@ -180,7 +185,8 @@ def _show_run(run_path: str) -> None:
         st.progress(done / total, text=text + (". Stopping after this update…" if run.stop_requested else ""))
     elif status == "evaluating":
         n, k = meta.get("eval_episodes_total", 1), meta.get("eval_episodes_done", 0)
-        st.progress(k / n, text=f"Testing with shaping off: episode {k} of {n}")
+        text = f"Testing with shaping off: episode {k} of {n}"
+        st.progress(k / n, text=text + (". Stopping after this episode…" if run.stop_requested else ""))
     elif status == "failed":
         st.error(f"Training failed: {meta.get('error', 'unknown error')}. The full log is in `{run.log_path}`.")
     elif status == "interrupted":
@@ -195,7 +201,7 @@ def _show_run(run_path: str) -> None:
     if status == "finished":
         st.subheader("Test result", anchor=False)
         group = reference_groups().get(meta.get("preset") or "")
-        reference = (group.mean, *group.ci) if group and meta.get("preset") != "quick_demo" else None
+        reference = group if group and meta.get("preset") != "quick_demo" else None
         ui.result_summary(meta["summary"], reference)
         st.page_link("views/watch.py", label="Watch this agent fly", icon=":material/play_circle:")
     ui.provenance(run)
@@ -214,7 +220,7 @@ def _setup_view() -> None:
         st.pills("Start from", list_presets(), default="fixed", key="preset", format_func=theme.preset_label) or "fixed"
     )
     base = build_config(preset)
-    theme.html(f'<p class="rl-quiet">{base.description}</p>')
+    theme.html(f'<p class="rl-quiet">{escape(base.description)}</p>')
     with st.container(border=True):
         overrides = _settings(base, k=f"{preset}:")
     try:

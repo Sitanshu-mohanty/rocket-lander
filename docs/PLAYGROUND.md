@@ -56,6 +56,7 @@ runs/20261220-101500_fixed_s0/
   model.zip        the trained policy
   evaluation.json  every test episode: seed, score, frames, outcome
   train.log        the console output of the background job
+  heartbeat        touched every few seconds while training, so a slow run is not mistaken for a stopped one
 ```
 
 Any run can be checked from the terminal:

@@ -67,7 +67,11 @@ def _print_summary(summary: dict) -> None:
 
 
 def _load_policy(target: str):
-    """A run folder, a model .zip, or 'random'."""
+    """A run folder, a model .zip, or 'random'.
+
+    Loading a model file can run code stored in it (Stable-Baselines3 uses pickle),
+    so only load models you trained yourself or got from someone you trust.
+    """
     from stable_baselines3 import PPO
 
     from rocket_lander.config import ExperimentConfig, load_config

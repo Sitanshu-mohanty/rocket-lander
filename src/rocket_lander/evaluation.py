@@ -71,6 +71,7 @@ class EvaluationReport:
             "mean_frames": float(np.mean([e.frames for e in self.episodes])),
             "outcomes": self.outcome_counts(),
             "solved": bool(s.mean() >= self.solved_threshold),
+            "solved_threshold": float(self.solved_threshold),
         }
 
     def to_dict(self) -> dict:

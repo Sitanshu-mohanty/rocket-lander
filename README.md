@@ -250,6 +250,13 @@ Identical numbers are expected on the same machine and library versions
 (recorded in each `run.json`). A different CPU or PyTorch version can shift
 them slightly.
 
+> **Only load models you trust.** A `model.zip` is a Stable-Baselines3 save
+> file, and loading one can run code stored inside it (it uses Python's
+> pickle). The models in `reference/` and the ones you train are fine. Don't
+> point `evaluate`, `record` or the app at a model file from someone you don't
+> trust. The app only serves on `localhost`, so it is not reachable from other
+> computers.
+
 ## Project layout
 
 ```

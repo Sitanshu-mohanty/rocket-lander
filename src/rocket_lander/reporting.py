@@ -49,16 +49,23 @@ def per_seed_table(groups: dict[str, GroupSummary]) -> str:
     return "\n".join(lines)
 
 
-def _curves(experiment_dir: Path, preset: str, key: str) -> tuple[np.ndarray, np.ndarray]:
-    """Every seed's progress curve for ``key`` on a shared grid of training frames."""
+def _curves(experiment_dir: Path, group: GroupSummary, key: str) -> tuple[np.ndarray, np.ndarray]:
+    """The progress curve for ``key`` of every seed in ``group`` on a shared grid of training frames.
+
+    Only the group's own seeds (finished and tested) are read, so the curves
+    describe exactly the runs that the results table counts.
+    """
     series = []
-    for path in sorted((experiment_dir / preset).glob("seed_*")):
-        rows = Run(path).progress()
+    for seed in group.seeds:
+        rows = Run(experiment_dir / group.name / f"seed_{seed}").progress()
         if rows:
             series.append((np.array([r["timesteps"] for r in rows]), np.array([r[key] for r in rows])))
     if not series:
         return np.array([]), np.array([])
-    grid = np.linspace(max(x[0] for x, _ in series), min(x[-1] for x, _ in series), 200)
+    start, end = max(x[0] for x, _ in series), min(x[-1] for x, _ in series)
+    if start >= end:
+        return np.array([]), np.array([])
+    grid = np.linspace(start, end, 200)
     return grid, np.array([np.interp(grid, x, y) for x, y in series])
 
 
@@ -71,8 +78,8 @@ def plot_learning_curves(groups: dict[str, GroupSummary], experiment_dir: Path, 
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
     panels = [("score", "True game score (100-episode mean)"), ("timeout_rate", "Share of episodes that time out")]
     for ax, (key, title) in zip(axes, panels, strict=True):
-        for name in groups:
-            grid, curves = _curves(experiment_dir, name, key)
+        for name, group in groups.items():
+            grid, curves = _curves(experiment_dir, group, key)
             if not len(curves):
                 continue
             color = PRESET_COLORS.get(name)
@@ -81,7 +88,8 @@ def plot_learning_curves(groups: dict[str, GroupSummary], experiment_dir: Path, 
         ax.set_title(title)
         ax.set_xlabel("training frames")
         ax.grid(alpha=0.3)
-    axes[0].axhline(200, color="grey", ls="--", lw=1, label="solved (200)")
+    threshold = next(iter(groups.values())).solved_threshold
+    axes[0].axhline(threshold, color="grey", ls="--", lw=1, label=f"solved ({threshold:g})")
     axes[0].legend(fontsize=8)
     fig.suptitle("Mean over training seeds; shaded band = best and worst seed", fontsize=10)
     fig.tight_layout()

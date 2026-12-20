@@ -24,7 +24,8 @@ def launch(cfg: ExperimentConfig, runs_dir: str | Path, preset: str | None = Non
     env = {**os.environ, "OMP_NUM_THREADS": "1", "PYTHONUNBUFFERED": "1"}
     flags = subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform == "win32" else 0
     with open(run.log_path, "w", encoding="utf-8") as log:
-        process = subprocess.Popen(
+        # The job records its own pid and status in run.json; the app only reads that file.
+        subprocess.Popen(
             [sys.executable, "-m", "rocket_lander", "execute", str(run.path)],
             stdout=log,
             stderr=subprocess.STDOUT,
@@ -32,5 +33,4 @@ def launch(cfg: ExperimentConfig, runs_dir: str | Path, preset: str | None = Non
             creationflags=flags,
             start_new_session=sys.platform != "win32",
         )
-    run.update(pid=process.pid)
     return run

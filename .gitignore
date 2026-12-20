@@ -28,6 +28,8 @@ htmlcov/
 # logs are regenerable and ignored. runs/ is your own local experiments.
 reference/*/*/tb/
 reference/*/*/train.log
+reference/*/*/heartbeat
+reference/*/*/STOP
 runs/
 logs/
 

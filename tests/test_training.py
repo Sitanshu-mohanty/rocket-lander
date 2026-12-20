@@ -72,3 +72,35 @@ def test_stop_request_ends_training_early(tmp_path):
     assert run.model_path.exists()
     assert run.meta()["timesteps_done"] < 200_000
     assert run.evaluation() is None
+
+
+@pytest.mark.slow
+def test_stop_request_during_testing_ends_the_run_without_a_result(tmp_path, monkeypatch):
+    import rocket_lander.training as training
+
+    real_train = training.train
+
+    def train_then_ask_to_stop(cfg, run, verbose=0):
+        result = real_train(cfg, run, verbose=verbose)
+        run.request_stop()  # arrives while the run is being tested
+        return result[0], False
+
+    monkeypatch.setattr(training, "train", train_then_ask_to_stop)
+    run = Run.create(tmp_path / "r", build_config("default", {**TINY, "evaluate.n_episodes": 5}))
+    assert execute_run(run) == "stopped"
+    meta = run.meta()
+    assert meta["eval_episodes_done"] == 1
+    assert run.evaluation() is None and "summary" not in meta
+    assert run.model_path.exists()
+
+
+@pytest.mark.slow
+def test_finished_run_records_its_process_and_solved_bar(tmp_path):
+    import os
+
+    run = Run.create(tmp_path / "r", build_config("default", {**TINY, "evaluate.solved_threshold": 150.0}))
+    assert execute_run(run) == "finished"
+    meta = run.meta()
+    assert meta["pid"] == os.getpid()
+    assert meta["summary"]["solved_threshold"] == 150.0
+    assert run.heartbeat_path.exists()

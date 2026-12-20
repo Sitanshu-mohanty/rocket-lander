@@ -11,7 +11,11 @@
       model.zip         the final policy
       evaluation.json   test results (shaping off, test seeds)
       train.log         console output when run in the background
+      heartbeat         touched every few seconds while the training process is alive
       STOP              present when a stop was requested
+
+Only the process that trains a run writes ``run.json``; the app only reads it
+(a stop request is a separate file), so the two never overwrite each other.
 
 Nothing in the app is shown unless it can be read back from one of these files.
 """
@@ -22,6 +26,8 @@ import json
 import os
 import platform
 import re
+import tempfile
+import threading
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -32,6 +38,7 @@ from rocket_lander.config import ExperimentConfig, load_config, save_config
 
 ACTIVE_STATUSES = ("queued", "training", "evaluating")
 FINAL_STATUSES = ("finished", "stopped", "failed", "interrupted")
+HEARTBEAT_INTERVAL_S = 10.0
 HEARTBEAT_TIMEOUT_S = 180.0
 
 
@@ -40,9 +47,15 @@ def utc_now() -> str:
 
 
 def _write_json_atomic(path: Path, data: dict[str, Any]) -> None:
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
-    os.replace(tmp, path)
+    """Write to a uniquely named temporary file beside ``path``, then swap it in, so readers never see half a file."""
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(data, indent=2))
+        os.replace(tmp, path)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
 
 
 def library_versions() -> dict[str, str]:
@@ -148,6 +161,10 @@ class Run:
     def stop_flag(self) -> Path:
         return self.path / "STOP"
 
+    @property
+    def heartbeat_path(self) -> Path:
+        return self.path / "heartbeat"
+
     # --- state ---------------------------------------------------------------
 
     def meta(self) -> dict[str, Any]:
@@ -161,14 +178,24 @@ class Run:
         _write_json_atomic(self.meta_path, meta)
         return meta
 
+    def last_heartbeat(self) -> float:
+        """Last sign of life from the training process (``run.json`` update or heartbeat file), as a Unix time."""
+        beat = self.meta().get("heartbeat_at", 0.0)
+        try:
+            beat = max(beat, self.heartbeat_path.stat().st_mtime)
+        except FileNotFoundError:
+            pass
+        return beat
+
     def status(self) -> str:
         """Current status. An active run whose process stopped reporting is shown as ``interrupted``."""
-        meta = self.meta()
-        status = meta["status"]
-        if status in ACTIVE_STATUSES:
-            if time.time() - meta.get("heartbeat_at", 0) > HEARTBEAT_TIMEOUT_S:
-                return "interrupted"
+        status = self.meta()["status"]
+        if status in ACTIVE_STATUSES and time.time() - self.last_heartbeat() > HEARTBEAT_TIMEOUT_S:
+            return "interrupted"
         return status
+
+    def beat(self) -> None:
+        self.heartbeat_path.touch()
 
     def request_stop(self) -> None:
         self.stop_flag.touch()
@@ -194,6 +221,37 @@ class Run:
 
     def save_evaluation(self, report: dict[str, Any]) -> None:
         _write_json_atomic(self.evaluation_path, report)
+
+
+class Heartbeat:
+    """Touch a run's heartbeat file every few seconds from a background thread.
+
+    Training only reports after each full rollout and each PPO update, which can
+    take minutes with large settings. The heartbeat shows the process is alive in
+    between, so a slow but healthy run is never mistaken for an interrupted one.
+    """
+
+    def __init__(self, run: Run, interval: float = HEARTBEAT_INTERVAL_S):
+        self.run = run
+        self.interval = interval
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=self._loop, name="rocket-lander-heartbeat", daemon=True)
+
+    def _loop(self) -> None:
+        while not self._stop.is_set():
+            try:
+                self.run.beat()
+            except OSError:
+                pass  # a missed beat is harmless; the next one will try again
+            self._stop.wait(self.interval)
+
+    def __enter__(self) -> Heartbeat:
+        self._thread.start()
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self._stop.set()
+        self._thread.join()
 
 
 def list_runs(*roots: str | Path) -> list[Run]:

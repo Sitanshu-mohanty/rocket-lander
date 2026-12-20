@@ -58,11 +58,21 @@ class GroupSummary:
         return sum(m >= self.solved_threshold for m in self.seed_means)
 
 
+DEFAULT_SOLVED_THRESHOLD = 200.0  # Gymnasium's convention; used for evaluation files that predate the field
+
+
 def summarise_group(name: str, evaluations: list[tuple[int, dict]]) -> GroupSummary:
-    """``evaluations`` is a list of ``(seed, evaluation.json contents)``."""
+    """``evaluations`` is a list of ``(seed, evaluation.json contents)``.
+
+    The "solved" bar is read from the evaluations themselves, and every seed in a
+    group must have been judged against the same bar.
+    """
     seeds, means, frames = [], [], []
     outcomes = {o.value: 0 for o in Outcome}
-    threshold = 200.0
+    thresholds = {float(ev["summary"].get("solved_threshold", DEFAULT_SOLVED_THRESHOLD)) for _, ev in evaluations}
+    if len(thresholds) > 1:
+        raise ValueError(f"{name}: seeds were tested against different solved thresholds {sorted(thresholds)}")
+    threshold = thresholds.pop() if thresholds else DEFAULT_SOLVED_THRESHOLD
     for seed, ev in sorted(evaluations, key=lambda t: t[0]):
         s = ev["summary"]
         seeds.append(seed)

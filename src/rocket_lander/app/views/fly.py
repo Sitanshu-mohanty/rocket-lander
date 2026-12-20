@@ -14,15 +14,14 @@ from rocket_lander.app.data import HUMAN_SCORES, all_runs, model_for
 from rocket_lander.envs import make_env
 from rocket_lander.evaluation import model_policy, run_episode
 from rocket_lander.outcomes import Outcome
-from rocket_lander.play import load_attempts
+from rocket_lander.play import human_config, load_attempts
 
 
 @st.cache_data(show_spinner=False, max_entries=512)
 def ai_score(run_path: str, seed: int) -> tuple[float, str]:
-    """Let the AI fly the same start now (computed, then cached per agent and start)."""
+    """Let the AI fly the same start now, under the same rules as the person (computed, then cached)."""
     entry = next(e for e in all_runs(finished_only=True) if str(e.run.path) == run_path)
-    cfg = entry.run.config()
-    env = make_env(cfg, shaped=False)
+    env = make_env(human_config(), shaped=False)
     try:
         episode = run_episode(env, model_policy(model_for(entry.run)), seed)
     finally:

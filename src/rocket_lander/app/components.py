@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass
+from html import escape
 
 import numpy as np
 import pandas as pd
@@ -19,6 +20,7 @@ from rocket_lander.evaluation import Policy, model_policy, random_policy
 from rocket_lander.outcomes import Outcome
 from rocket_lander.replay import ACTION_NAMES, play_episode
 from rocket_lander.runs import Run
+from rocket_lander.stats import DEFAULT_SOLVED_THRESHOLD, GroupSummary
 
 CHART_CONFIG = {"displayModeBar": False}
 FPS = 50  # the game runs at 50 frames per second
@@ -250,9 +252,10 @@ def flight_chart(paths: list[tuple[str, str, FlightPath]]) -> go.Figure:
 # --- results -----------------------------------------------------------------
 
 
-def result_summary(summary: dict, reference: tuple[float, float, float] | None = None) -> None:
-    """Headline numbers of a finished run's test evaluation."""
+def result_summary(summary: dict, reference: GroupSummary | None = None) -> None:
+    """Headline numbers of a finished run's test evaluation, and the reference study's result for its preset."""
     n = summary["n_episodes"]
+    threshold = summary.get("solved_threshold", DEFAULT_SOLVED_THRESHOLD)
     outcomes = summary["outcomes"]
     landed = outcomes.get("landed_on_pad", 0) + outcomes.get("landed_off_pad", 0)
     verdict = "Solved" if summary["solved"] else "Not solved"
@@ -260,13 +263,14 @@ def result_summary(summary: dict, reference: tuple[float, float, float] | None =
         theme.figure(f"{summary['mean_score']:.1f}", f"Mean test score over {n} unseen starts, shaping off"),
         theme.figure(f"± {summary['std_score']:.1f}", "Spread (standard deviation)"),
         theme.figure(f"{landed} / {n}", "Episodes that came to rest"),
-        theme.figure(verdict, "Solved means a mean score of 200 or more"),
+        theme.figure(verdict, f"Solved means a mean score of {threshold:g} or more"),
     )
     st.plotly_chart(outcome_bar(outcomes), width="stretch", config=CHART_CONFIG)
     if reference:
-        mean, lo, hi = reference
+        lo, hi = reference.ci
         st.caption(
-            f"Reference for this preset across 5 training seeds: {mean:.1f} (95% CI {lo:.1f} to {hi:.1f}). "
+            f"Reference for this preset across {len(reference.seeds)} training seeds: "
+            f"{reference.mean:.1f} (95% CI {lo:.1f} to {hi:.1f}). "
             "One run landing outside that range is normal, because the seed matters in RL."
         )
 
@@ -278,13 +282,15 @@ def provenance(run: Run) -> None:
     with st.expander("Run details"):
         theme.details(
             {
-                "Run": f"<code>{run.id}</code>",
-                "Config fingerprint": f"<code>{meta['fingerprint']}</code>",
-                "Training seed": str(meta["seed"]),
+                "Run": f"<code>{escape(run.id)}</code>",
+                "Config fingerprint": f"<code>{escape(str(meta['fingerprint']))}</code>",
+                "Training seed": escape(str(meta["seed"])),
                 "Frames trained": f"{meta.get('timesteps_done', 0):,}",
                 "Training time": f"{meta.get('elapsed_s', 0) / 60:.1f} min",
-                "Libraries": f"torch {v.get('torch', '?')}, SB3 {v.get('stable_baselines3', '?')}, "
-                f"gymnasium {v.get('gymnasium', '?')}",
+                "Libraries": escape(
+                    f"torch {v.get('torch', '?')}, SB3 {v.get('stable_baselines3', '?')}, "
+                    f"gymnasium {v.get('gymnasium', '?')}"
+                ),
             }
         )
 

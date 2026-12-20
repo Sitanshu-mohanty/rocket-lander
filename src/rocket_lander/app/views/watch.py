@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+from html import escape
 
 import streamlit as st
 
@@ -10,6 +11,13 @@ from rocket_lander.app import components as ui
 from rocket_lander.app import theme
 from rocket_lander.app.data import all_runs, model_for
 from rocket_lander.config import ExperimentConfig
+
+TEST_SEED = 2_000_000
+
+
+def _new_start() -> None:
+    """Button callback: runs before the widgets are drawn, so it may set the start position's value."""
+    st.session_state["start_seed"] = random.randrange(TEST_SEED, TEST_SEED + 1_000_000)
 
 
 def page() -> None:
@@ -25,7 +33,7 @@ def page() -> None:
         str(e.run.path): f"{'Reference' if e.source == 'reference' else 'Yours'}: {e.label}" for e in entries
     }
     if "start_seed" not in st.session_state:
-        st.session_state["start_seed"] = 2_000_000
+        st.session_state["start_seed"] = TEST_SEED
 
     stage, panel = st.columns([1.75, 1], gap="large")
     with panel:
@@ -47,9 +55,7 @@ def page() -> None:
         )
         left, right = st.columns(2)
         fly = left.button("Fly", type="primary", icon=":material/play_arrow:", width="stretch")
-        if right.button("New start", icon=":material/shuffle:", width="stretch"):
-            st.session_state["start_seed"] = random.randrange(2_000_000, 3_000_000)
-            st.rerun()
+        right.button("New start", icon=":material/shuffle:", width="stretch", on_click=_new_start)
 
         st.space("small")
         if choice == "random":
@@ -60,7 +66,7 @@ def page() -> None:
             entry = next(e for e in entries if str(e.run.path) == choice)
             model, cfg = model_for(entry.run), entry.run.config()
             st.markdown(f"**{entry.label}**")
-            theme.html(f'<p class="rl-quiet">{cfg.description}</p>')
+            theme.html(f'<p class="rl-quiet">{escape(cfg.description)}</p>')
             summary = entry.run.meta().get("summary")
             if summary:
                 theme.figures(

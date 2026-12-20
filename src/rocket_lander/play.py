@@ -30,6 +30,12 @@ MUTED = (148, 163, 184)
 ACCENT = (129, 178, 154)
 
 
+def human_config() -> ExperimentConfig:
+    """The rules a person plays by. The app also uses them when the AI flies a person's start,
+    so both are scored with the same time limit."""
+    return ExperimentConfig(name="human")
+
+
 def keys_to_action(main: bool, left: bool, right: bool, frame: int) -> int:
     """Map held keys to one of the 4 discrete actions."""
     side = LEFT if left and not right else RIGHT if right and not left else NOOP
@@ -65,7 +71,7 @@ def load_attempts(scores_file: Path) -> list[Attempt]:
 def play(seed: int | None = None, scores_file: Path | None = None) -> None:  # pragma: no cover - needs a screen
     import pygame
 
-    cfg = ExperimentConfig(name="human")
+    cfg = human_config()
     env = make_env(cfg, shaped=False, render_mode="rgb_array")
     pygame.display.init()
     pygame.font.init()

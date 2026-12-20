@@ -69,6 +69,8 @@ def test_malformed_override_is_rejected(bad):
         {"ppo.gamma": 1.5},
         {"ppo.learnign_rate": 1e-3},  # typo: unknown keys are errors, not silently ignored
         {"ppo.batch_size": 4096, "ppo.n_steps": 16, "env.n_envs": 1},
+        {"env.id": "CartPole-v1"},  # everything here reads LunarLander's physics
+        {"env.id": "os:system"},  # "module:Env" ids would make Gymnasium import a module
     ],
 )
 def test_invalid_settings_are_rejected(overrides):

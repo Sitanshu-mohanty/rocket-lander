@@ -179,7 +179,7 @@ def figure(value: str, label: str, color: str | None = None) -> str:
     swatch = f'<span class="rl-swatch" style="background:{color}"></span>' if color else ""
     return (
         f'<div class="rl-figure"><span class="rl-figure-value">{escape(value)}</span>'
-        f'<span class="rl-figure-label">{swatch}{label}</span></div>'
+        f'<span class="rl-figure-label">{swatch}{escape(label)}</span></div>'
     )
 
 

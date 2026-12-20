@@ -3,6 +3,7 @@ experiment runner and the app."""
 
 from __future__ import annotations
 
+import os
 import time
 import traceback
 
@@ -15,7 +16,7 @@ from rocket_lander.callbacks import ProgressReporter
 from rocket_lander.config import ExperimentConfig
 from rocket_lander.envs import make_vec_env
 from rocket_lander.evaluation import evaluate, model_policy
-from rocket_lander.runs import Run, utc_now
+from rocket_lander.runs import Heartbeat, Run, utc_now
 
 
 def build_model(cfg: ExperimentConfig, env, tensorboard_log: str | None = None, verbose: int = 0) -> PPO:
@@ -67,28 +68,42 @@ def train(cfg: ExperimentConfig, run: Run, verbose: int = 0) -> tuple[PPO, bool]
     return model, run.stop_requested
 
 
+class _StopTesting(Exception):
+    """Raised between test episodes when a stop is requested."""
+
+
 def execute_run(run: Run, verbose: int = 0) -> str:
-    """Train and test a prepared run, recording every stage in ``run.json``. Returns the final status."""
+    """Train and test a prepared run, recording every stage in ``run.json``. Returns the final status.
+
+    A stop request ends training after the current rollout, or testing after the
+    current episode. Either way the model is kept but the run is not tested.
+    """
     cfg = run.config()
     start = time.time()
-    try:
-        run.update(status="training", started_at=utc_now())
-        model, stopped = train(cfg, run, verbose=verbose)
-        if stopped:
+    with Heartbeat(run):
+        try:
+            run.update(status="training", started_at=utc_now(), pid=os.getpid())
+            model, stopped = train(cfg, run, verbose=verbose)
+            if stopped:
+                run.update(status="stopped", elapsed_s=round(time.time() - start, 1))
+                return "stopped"
+
+            run.update(status="evaluating", train_elapsed_s=round(time.time() - start, 1))
+            n = cfg.evaluate.n_episodes
+
+            def on_episode(i: int, _episode) -> None:
+                run.update(eval_episodes_done=i + 1, eval_episodes_total=n)
+                if run.stop_requested:
+                    raise _StopTesting
+
+            report = evaluate(model_policy(model, cfg.evaluate.deterministic), cfg, on_episode=on_episode)
+            report.meta.update({"run": run.id, "model": run.model_path.name, "fingerprint": cfg.fingerprint()})
+            run.save_evaluation(report.to_dict())
+            run.update(status="finished", elapsed_s=round(time.time() - start, 1), summary=report.summary())
+            return "finished"
+        except _StopTesting:
             run.update(status="stopped", elapsed_s=round(time.time() - start, 1))
             return "stopped"
-
-        run.update(status="evaluating", train_elapsed_s=round(time.time() - start, 1))
-        n = cfg.evaluate.n_episodes
-
-        def heartbeat(i: int, _episode) -> None:
-            run.update(eval_episodes_done=i + 1, eval_episodes_total=n)
-
-        report = evaluate(model_policy(model, cfg.evaluate.deterministic), cfg, on_episode=heartbeat)
-        report.meta.update({"run": run.id, "model": run.model_path.name, "fingerprint": cfg.fingerprint()})
-        run.save_evaluation(report.to_dict())
-        run.update(status="finished", elapsed_s=round(time.time() - start, 1), summary=report.summary())
-        return "finished"
-    except Exception as exc:  # recorded for the app, then re-raised for the console
-        run.update(status="failed", error=f"{type(exc).__name__}: {exc}", traceback=traceback.format_exc())
-        raise
+        except Exception as exc:  # recorded for the app, then re-raised for the console
+            run.update(status="failed", error=f"{type(exc).__name__}: {exc}", traceback=traceback.format_exc())
+            raise

@@ -21,8 +21,11 @@ def test_bootstrap_ci_of_one_value_is_that_value():
     assert bootstrap_ci([5.0]) == (5.0, 5.0)
 
 
-def evaluation(mean, outcomes):
-    return {"summary": {"mean_score": mean, "mean_frames": 300.0, "outcomes": outcomes}}
+def evaluation(mean, outcomes, threshold=None):
+    summary = {"mean_score": mean, "mean_frames": 300.0, "outcomes": outcomes}
+    if threshold is not None:
+        summary["solved_threshold"] = threshold
+    return {"summary": summary}
 
 
 def test_summarise_group_counts_seeds_and_outcomes():
@@ -39,3 +42,18 @@ def test_summarise_group_counts_seeds_and_outcomes():
     assert group.n_episodes == 20
     assert group.rate(Outcome.LANDED_ON_PAD) == pytest.approx(0.75)
     assert group.rate(Outcome.CRASHED, Outcome.TIMEOUT) == pytest.approx(0.25)
+
+
+def test_solved_bar_comes_from_the_evaluations():
+    group = summarise_group("fixed", [(0, evaluation(250.0, {}, 260.0)), (1, evaluation(270.0, {}, 260.0))])
+    assert group.solved_threshold == 260.0
+    assert group.seeds_solved == 1
+
+
+def test_older_evaluations_without_a_bar_use_200():
+    assert summarise_group("fixed", [(0, evaluation(250.0, {}))]).solved_threshold == 200.0
+
+
+def test_seeds_judged_against_different_bars_are_rejected():
+    with pytest.raises(ValueError, match="different solved thresholds"):
+        summarise_group("fixed", [(0, evaluation(250.0, {}, 200.0)), (1, evaluation(250.0, {}, 260.0))])

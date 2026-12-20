@@ -35,7 +35,9 @@ class _Section(BaseModel):
 
 
 class EnvConfig(_Section):
-    id: str = Field("LunarLander-v3", description="Gymnasium environment id.")
+    # Fixed: outcomes, wrappers and the app read LunarLander's own physics objects. Not allowing any other
+    # id also means a config file cannot make Gymnasium import an arbitrary module ("module:Env" ids).
+    id: Literal["LunarLander-v3"] = Field("LunarLander-v3", description="Gymnasium environment id.")
     n_envs: int = Field(16, ge=1, le=64, description="Parallel copies of the game used to collect experience.")
     max_episode_steps: int = Field(
         1000, ge=100, le=5000, description="Frames before an episode is cut off (timeout). 50 frames = 1 second."
