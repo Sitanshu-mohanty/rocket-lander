@@ -319,7 +319,6 @@ app page renders. GitHub Actions runs it, plus `ruff`, on every push.
 - Ng, Harada & Russell, *Policy invariance under reward transformations: theory and application to reward shaping*, ICML 1999
 - Henderson et al., [Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560), AAAI 2018
 - Agarwal et al., [Deep Reinforcement Learning at the Edge of the Statistical Precipice](https://arxiv.org/abs/2108.13264), NeurIPS 2021
-- Project idea from Hari's guide, *Training an AI to land a rocket with reward shaping*
 
 ## License
 
