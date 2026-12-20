@@ -1,0 +1,47 @@
+name: progress_only
+description: The same upright-and-slow signal, paid only for reaching it (potential-based).
+  Isolates the fix without the time fee.
+seed: 3
+env:
+  id: LunarLander-v3
+  n_envs: 16
+  max_episode_steps: 1000
+reward:
+  upright:
+    max_tilt: 0.2
+    max_speed: 0.3
+  time_penalty:
+    enabled: false
+    penalty: 0.05
+  hover_bonus:
+    enabled: false
+    bonus: 1.0
+  progress:
+    enabled: true
+    scale: 1.0
+    gamma: 0.999
+ppo:
+  n_steps: 1024
+  batch_size: 64
+  n_epochs: 4
+  gamma: 0.999
+  gae_lambda: 0.98
+  ent_coef: 0.01
+  learning_rate: 0.0003
+  clip_range: 0.2
+  net_arch:
+  - 64
+  - 64
+train:
+  total_timesteps: 1000000
+  device: cpu
+  torch_threads: 1
+  vec_env: dummy
+  eval_freq: 50000
+  eval_episodes: 10
+  val_seed: 1000000
+evaluate:
+  n_episodes: 100
+  test_seed: 2000000
+  deterministic: true
+  solved_threshold: 200.0

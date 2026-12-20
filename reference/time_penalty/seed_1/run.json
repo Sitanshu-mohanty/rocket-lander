@@ -1,0 +1,41 @@
+{
+  "name": "time_penalty",
+  "preset": "time_penalty",
+  "seed": 1,
+  "fingerprint": "68145ec1a275",
+  "status": "finished",
+  "created_at": "2026-12-20T04:29:09+00:00",
+  "heartbeat_at": 1797741350.7460883,
+  "total_timesteps": 1000000,
+  "timesteps_done": 1015808,
+  "versions": {
+    "rocket_lander": "0.2.0",
+    "python": "3.13.18",
+    "torch": "2.16.0+cu132",
+    "stable_baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"
+  },
+  "started_at": "2026-12-20T04:32:26+00:00",
+  "elapsed_s": 204.7,
+  "train_elapsed_s": 200.1,
+  "eval_episodes_done": 100,
+  "eval_episodes_total": 100,
+  "summary": {
+    "n_episodes": 100,
+    "mean_score": 268.0847652998133,
+    "std_score": 34.23385495115532,
+    "median_score": 272.0335488058262,
+    "min_score": 61.85296194653384,
+    "max_score": 317.98437290794743,
+    "mean_frames": 280.5,
+    "outcomes": {
+      "landed_on_pad": 82,
+      "landed_off_pad": 14,
+      "crashed": 1,
+      "out_of_bounds": 0,
+      "timeout": 3
+    },
+    "solved": true
+  }
+}

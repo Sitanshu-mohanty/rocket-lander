@@ -1,0 +1,5 @@
+order: 4
+name: progress_only
+description: The same upright-and-slow signal, paid only for reaching it (potential-based). Isolates the fix without the time fee.
+reward:
+  progress: {enabled: true}

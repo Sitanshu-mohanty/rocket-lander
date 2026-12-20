@@ -1,0 +1,41 @@
+{
+  "name": "progress_only",
+  "preset": "progress_only",
+  "seed": 3,
+  "fingerprint": "7116dc191c5f",
+  "status": "finished",
+  "created_at": "2026-12-20T04:29:09+00:00",
+  "heartbeat_at": 1797742047.0104973,
+  "total_timesteps": 1000000,
+  "timesteps_done": 1015808,
+  "versions": {
+    "rocket_lander": "0.2.0",
+    "python": "3.13.18",
+    "torch": "2.16.0+cu132",
+    "stable_baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"
+  },
+  "started_at": "2026-12-20T04:43:53+00:00",
+  "elapsed_s": 213.3,
+  "train_elapsed_s": 207.5,
+  "eval_episodes_done": 100,
+  "eval_episodes_total": 100,
+  "summary": {
+    "n_episodes": 100,
+    "mean_score": 256.3650983514637,
+    "std_score": 24.81036612887569,
+    "median_score": 259.2497529593862,
+    "min_score": 112.03049963161615,
+    "max_score": 306.43914015138853,
+    "mean_frames": 360.56,
+    "outcomes": {
+      "landed_on_pad": 97,
+      "landed_off_pad": 2,
+      "crashed": 0,
+      "out_of_bounds": 0,
+      "timeout": 1
+    },
+    "solved": true
+  }
+}

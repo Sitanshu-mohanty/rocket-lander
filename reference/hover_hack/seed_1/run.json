@@ -1,0 +1,41 @@
+{
+  "name": "hover_hack",
+  "preset": "hover_hack",
+  "seed": 1,
+  "fingerprint": "8078b1ba2da8",
+  "status": "finished",
+  "created_at": "2026-12-20T04:29:09+00:00",
+  "heartbeat_at": 1797741614.1372144,
+  "total_timesteps": 1000000,
+  "timesteps_done": 1015808,
+  "versions": {
+    "rocket_lander": "0.2.0",
+    "python": "3.13.18",
+    "torch": "2.16.0+cu132",
+    "stable_baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"
+  },
+  "started_at": "2026-12-20T04:36:05+00:00",
+  "elapsed_s": 248.9,
+  "train_elapsed_s": 232.2,
+  "eval_episodes_done": 100,
+  "eval_episodes_total": 100,
+  "summary": {
+    "n_episodes": 100,
+    "mean_score": -39.461193853201706,
+    "std_score": 25.248982163482516,
+    "median_score": -40.59740529383443,
+    "min_score": -90.97063695539882,
+    "max_score": 36.46097012692517,
+    "mean_frames": 1000.0,
+    "outcomes": {
+      "landed_on_pad": 0,
+      "landed_off_pad": 0,
+      "crashed": 0,
+      "out_of_bounds": 0,
+      "timeout": 100
+    },
+    "solved": false
+  }
+}

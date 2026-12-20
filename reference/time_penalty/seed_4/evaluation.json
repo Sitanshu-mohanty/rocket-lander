@@ -1,0 +1,629 @@
+{
+  "summary": {
+    "n_episodes": 100,
+    "mean_score": 276.3110180441956,
+    "std_score": 19.479957663318093,
+    "median_score": 274.60224615870686,
+    "min_score": 237.1820122275936,
+    "max_score": 313.21665587138773,
+    "mean_frames": 267.9,
+    "outcomes": {
+      "landed_on_pad": 95,
+      "landed_off_pad": 5,
+      "crashed": 0,
+      "out_of_bounds": 0,
+      "timeout": 0
+    },
+    "solved": true
+  },
+  "meta": {
+    "first_seed": 2000000,
+    "deterministic": true,
+    "shaping": "off",
+    "run": "seed_4",
+    "model": "model.zip",
+    "fingerprint": "3e5d80e797c9"
+  },
+  "episodes": [
+    {
+      "seed": 2000000,
+      "score": 295.8163954556847,
+      "frames": 268,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000001,
+      "score": 306.32315394816214,
+      "frames": 323,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000002,
+      "score": 293.815161181225,
+      "frames": 256,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000003,
+      "score": 244.7197220371741,
+      "frames": 254,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000004,
+      "score": 287.40499973948124,
+      "frames": 263,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000005,
+      "score": 267.4317409670135,
+      "frames": 247,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000006,
+      "score": 293.5664340854792,
+      "frames": 250,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000007,
+      "score": 288.1107305728649,
+      "frames": 262,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000008,
+      "score": 256.5245816791605,
+      "frames": 273,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000009,
+      "score": 252.73125933539595,
+      "frames": 273,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000010,
+      "score": 271.1199800434812,
+      "frames": 322,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000011,
+      "score": 306.8662147824316,
+      "frames": 253,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000012,
+      "score": 285.69732763398486,
+      "frames": 264,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000013,
+      "score": 246.03222563268838,
+      "frames": 244,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000014,
+      "score": 301.9840758146008,
+      "frames": 242,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000015,
+      "score": 275.459901149272,
+      "frames": 284,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000016,
+      "score": 262.6014693964288,
+      "frames": 246,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000017,
+      "score": 305.9606135636926,
+      "frames": 266,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000018,
+      "score": 297.02539388383127,
+      "frames": 255,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000019,
+      "score": 262.77587588952747,
+      "frames": 240,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000020,
+      "score": 290.174496065789,
+      "frames": 257,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000021,
+      "score": 241.45337703132864,
+      "frames": 260,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000022,
+      "score": 271.65264346480643,
+      "frames": 251,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000023,
+      "score": 284.36346238587964,
+      "frames": 283,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000024,
+      "score": 287.10799278783963,
+      "frames": 280,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000025,
+      "score": 254.156720900597,
+      "frames": 264,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000026,
+      "score": 279.25348433523175,
+      "frames": 283,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000027,
+      "score": 303.45384787812964,
+      "frames": 253,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000028,
+      "score": 308.27491502847715,
+      "frames": 268,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000029,
+      "score": 305.80581387808667,
+      "frames": 285,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000030,
+      "score": 255.62753565290518,
+      "frames": 269,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000031,
+      "score": 240.34224397439053,
+      "frames": 266,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000032,
+      "score": 299.25644108997,
+      "frames": 264,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000033,
+      "score": 290.14621118845037,
+      "frames": 246,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000034,
+      "score": 280.4470524601917,
+      "frames": 273,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000035,
+      "score": 290.72403080907344,
+      "frames": 280,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000036,
+      "score": 251.10689059776215,
+      "frames": 287,
+      "outcome": "landed_off_pad"
+    },
+    {
+      "seed": 2000037,
+      "score": 306.2445418778266,
+      "frames": 263,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000038,
+      "score": 256.6358984264448,
+      "frames": 260,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000039,
+      "score": 265.0198049447765,
+      "frames": 268,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000040,
+      "score": 313.21665587138773,
+      "frames": 296,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000041,
+      "score": 287.8276948753887,
+      "frames": 299,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000042,
+      "score": 287.0531221077894,
+      "frames": 243,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000043,
+      "score": 287.65549292737876,
+      "frames": 287,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000044,
+      "score": 260.20915487460843,
+      "frames": 283,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000045,
+      "score": 268.32957216116563,
+      "frames": 243,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000046,
+      "score": 298.8227172342099,
+      "frames": 264,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000047,
+      "score": 262.79955788827044,
+      "frames": 249,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000048,
+      "score": 237.1820122275936,
+      "frames": 264,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000049,
+      "score": 246.33836525738565,
+      "frames": 267,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000050,
+      "score": 266.5529384861955,
+      "frames": 261,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000051,
+      "score": 262.3986062909755,
+      "frames": 254,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000052,
+      "score": 293.227149048393,
+      "frames": 289,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000053,
+      "score": 290.1382656928339,
+      "frames": 276,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000054,
+      "score": 269.9744415261041,
+      "frames": 256,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000055,
+      "score": 268.6723352040756,
+      "frames": 261,
+      "outcome": "landed_off_pad"
+    },
+    {
+      "seed": 2000056,
+      "score": 296.87297735788934,
+      "frames": 240,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000057,
+      "score": 310.62264790574955,
+      "frames": 301,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000058,
+      "score": 283.78006893561655,
+      "frames": 266,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000059,
+      "score": 294.7108898323106,
+      "frames": 256,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000060,
+      "score": 302.5737369546748,
+      "frames": 256,
+      "outcome": "landed_off_pad"
+    },
+    {
+      "seed": 2000061,
+      "score": 260.7395564749511,
+      "frames": 279,
+      "outcome": "landed_off_pad"
+    },
+    {
+      "seed": 2000062,
+      "score": 286.40614015254886,
+      "frames": 289,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000063,
+      "score": 279.79130086870816,
+      "frames": 274,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000064,
+      "score": 303.8315277934611,
+      "frames": 274,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000065,
+      "score": 293.52926448408687,
+      "frames": 279,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000066,
+      "score": 294.4765500506212,
+      "frames": 299,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000067,
+      "score": 254.35403346443172,
+      "frames": 272,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000068,
+      "score": 271.5235486251772,
+      "frames": 283,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000069,
+      "score": 291.66211156641475,
+      "frames": 272,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000070,
+      "score": 268.9163471937819,
+      "frames": 249,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000071,
+      "score": 264.55242652358794,
+      "frames": 266,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000072,
+      "score": 281.77696923141,
+      "frames": 276,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000073,
+      "score": 260.36112928979446,
+      "frames": 254,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000074,
+      "score": 274.8564082498339,
+      "frames": 282,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000075,
+      "score": 269.4992235325674,
+      "frames": 242,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000076,
+      "score": 297.8654508393057,
+      "frames": 279,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000077,
+      "score": 256.15246366240723,
+      "frames": 273,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000078,
+      "score": 239.78643745428616,
+      "frames": 263,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000079,
+      "score": 260.3361054840408,
+      "frames": 250,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000080,
+      "score": 267.83457238023175,
+      "frames": 257,
+      "outcome": "landed_off_pad"
+    },
+    {
+      "seed": 2000081,
+      "score": 277.33800086537906,
+      "frames": 277,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000082,
+      "score": 281.76223547024915,
+      "frames": 279,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000083,
+      "score": 283.3654816679991,
+      "frames": 284,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000084,
+      "score": 266.58439391802807,
+      "frames": 261,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000085,
+      "score": 242.58295581597855,
+      "frames": 262,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000086,
+      "score": 270.3067912803998,
+      "frames": 261,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000087,
+      "score": 246.50088756373054,
+      "frames": 261,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000088,
+      "score": 274.4331017650727,
+      "frames": 256,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000089,
+      "score": 267.6793708048344,
+      "frames": 286,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000090,
+      "score": 273.50532698337804,
+      "frames": 266,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000091,
+      "score": 238.54691730456574,
+      "frames": 274,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000092,
+      "score": 269.29517501315416,
+      "frames": 259,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000093,
+      "score": 250.8657279351923,
+      "frames": 281,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000094,
+      "score": 260.32975178561014,
+      "frames": 253,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000095,
+      "score": 273.73958348282235,
+      "frames": 248,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000096,
+      "score": 269.53311174355724,
+      "frames": 275,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000097,
+      "score": 274.7713905523411,
+      "frames": 293,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000098,
+      "score": 271.9484640926224,
+      "frames": 259,
+      "outcome": "landed_on_pad"
+    },
+    {
+      "seed": 2000099,
+      "score": 307.5885048234627,
+      "frames": 287,
+      "outcome": "landed_on_pad"
+    }
+  ]
+}

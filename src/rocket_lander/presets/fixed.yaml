@@ -1,0 +1,6 @@
+order: 5
+name: fixed
+description: Potential-based progress shaping plus the per-frame fee. Pays for getting better, and makes waiting cost something.
+reward:
+  progress: {enabled: true}
+  time_penalty: {enabled: true}

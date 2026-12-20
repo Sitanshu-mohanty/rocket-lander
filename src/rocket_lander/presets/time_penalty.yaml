@@ -1,0 +1,5 @@
+order: 2
+name: time_penalty
+description: Built-in reward minus a small fee every frame, so dawdling costs something.
+reward:
+  time_penalty: {enabled: true}

@@ -1,0 +1,5 @@
+order: 3
+name: hover_hack
+description: The deliberate bug. +1 every frame the rocket is upright and slow, so hovering until the timeout pays more than landing.
+reward:
+  hover_bonus: {enabled: true}

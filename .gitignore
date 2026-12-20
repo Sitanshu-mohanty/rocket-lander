@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tests and tooling
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Training outputs
+# reference/ holds the multi-seed study that the README and the app report.
+# Its models, monitor CSVs, progress logs and evaluations are small (about
+# 250 KB per run) and committed so every number can be checked. TensorBoard
+# logs are regenerable and ignored. runs/ is your own local experiments.
+reference/*/*/tb/
+reference/*/*/train.log
+runs/
+logs/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

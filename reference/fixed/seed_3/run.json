@@ -1,0 +1,41 @@
+{
+  "name": "fixed",
+  "preset": "fixed",
+  "seed": 3,
+  "fingerprint": "084dba2561c4",
+  "status": "finished",
+  "created_at": "2026-12-20T04:29:09+00:00",
+  "heartbeat_at": 1797742251.4181745,
+  "total_timesteps": 1000000,
+  "timesteps_done": 1015808,
+  "versions": {
+    "rocket_lander": "0.2.0",
+    "python": "3.13.18",
+    "torch": "2.16.0+cu132",
+    "stable_baselines3": "2.9.2",
+    "gymnasium": "1.4.0",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"
+  },
+  "started_at": "2026-12-20T04:47:34+00:00",
+  "elapsed_s": 197.2,
+  "train_elapsed_s": 192.3,
+  "eval_episodes_done": 100,
+  "eval_episodes_total": 100,
+  "summary": {
+    "n_episodes": 100,
+    "mean_score": 265.72103711343624,
+    "std_score": 29.92054319050322,
+    "median_score": 267.0654769354643,
+    "min_score": 29.631696979850233,
+    "max_score": 303.543445464157,
+    "mean_frames": 305.61,
+    "outcomes": {
+      "landed_on_pad": 94,
+      "landed_off_pad": 5,
+      "crashed": 1,
+      "out_of_bounds": 0,
+      "timeout": 0
+    },
+    "solved": true
+  }
+}

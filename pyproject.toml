@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rocket-lander"
+version = "0.2.0"
+description = "Teach PPO to land a rocket in Gymnasium LunarLander-v3, then break and fix it with reward shaping."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "gymnasium[box2d]>=1.0,<2.0",
+    "stable-baselines3[extra]>=2.4,<3.0",
+    "pyyaml>=6.0",
+    "pillow>=10.0",
+    "matplotlib>=3.7",
+    "pandas>=2.0",
+    "pydantic>=2.5",
+    "streamlit>=1.50",
+    "plotly>=5.20",
+]
+
+[project.scripts]
+rocket-lander = "rocket_lander.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rocket_lander = ["presets/*.yaml", "app/static/fonts/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:builtin type .* has no __module__ attribute:DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["rocket_lander"]
+known-local-folder = ["conftest"]

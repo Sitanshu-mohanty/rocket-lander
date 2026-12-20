@@ -1,0 +1,8 @@
+order: 6
+name: quick_demo
+description: A short 150k-frame run that finishes in about a minute. Shows learning starting; it usually cannot land yet.
+train:
+  total_timesteps: 150000
+  eval_freq: 25000
+evaluate:
+  n_episodes: 20
